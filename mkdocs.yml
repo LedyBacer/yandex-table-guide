@@ -1,0 +1,31 @@
+site_name: Wolle — гайды по аналитике
+site_description: Внутренняя документация по происхождению и расчёту показателей маркетплейсов
+site_url: ""
+docs_dir: docs
+site_dir: dist
+use_directory_urls: false
+strict: true
+
+theme:
+  name: mkdocs
+  locale: ru
+  navigation_depth: 3
+  highlightjs: true
+  hljs_languages:
+    - python
+    - sql
+
+plugins:
+  - search:
+      lang: ru
+
+nav:
+  - Главная: index.md
+  - Гайды:
+      - Яндекс Маркет — таблица заказов: guides/yandex-market-orders.md
+  - Как редактировать сайт: contributing.md
+
+extra_css:
+  - assets/stylesheets/extra.css
+
+copyright: Внутренняя документация Wolle
