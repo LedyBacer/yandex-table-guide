@@ -7,17 +7,47 @@ use_directory_urls: false
 strict: true
 
 theme:
-  name: mkdocs
-  locale: ru
-  navigation_depth: 3
-  highlightjs: true
-  hljs_languages:
-    - python
-    - sql
+  name: material
+  language: ru
+  font: false
+  icon:
+    logo: material/chart-box-outline
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep purple
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Включить тёмную тему
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep purple
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Включить светлую тему
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - content.code.copy
 
 plugins:
   - search:
-      lang: ru
+      lang:
+        - ru
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.superfences
+  - toc:
+      permalink: true
 
 nav:
   - Главная: index.md

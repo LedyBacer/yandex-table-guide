@@ -1,416 +1,2191 @@
-<!DOCTYPE html>
-<html lang="ru" data-bs-theme="light">
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Внутренняя документация по происхождению и расчёту показателей маркетплейсов">
+      
+      
+      
+      
+        <link rel="prev" href="../index.html">
+      
+      
+        <link rel="next" href="../contributing.html">
+      
+      
         
-        
-        
-        <link rel="shortcut icon" href="../img/favicon.ico">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
         <title>Яндекс Маркет — таблица заказов - Wolle — гайды по аналитике</title>
-        <link href="../css/bootstrap.min.css" rel="stylesheet">
-        <link href="../css/fontawesome.min.css" rel="stylesheet">
-        <link href="../css/brands.min.css" rel="stylesheet">
-        <link href="../css/solid.min.css" rel="stylesheet">
-        <link href="../css/v4-font-face.min.css" rel="stylesheet">
-        <link href="../css/base.css" rel="stylesheet">
-        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
-        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
-        <link href="../assets/stylesheets/extra.css" rel="stylesheet">
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/sql.min.js"></script>
-        <script>hljs.highlightAll();</script> 
-    </head>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
 
-    <body>
-        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
-            <div class="container">
-                <a class="navbar-brand" href="../index.html">Wolle — гайды по аналитике</a>
-                <!-- Expander button -->
-                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-
-                <!-- Expanded navigation -->
-                <div id="navbar-collapse" class="navbar-collapse collapse">
-                        <!-- Main navigation -->
-                        <ul class="nav navbar-nav">
-                            <li class="nav-item">
-                                <a href="../index.html" class="nav-link">Главная</a>
-                            </li>
-                            <li class="nav-item dropdown">
-                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Гайды</a>
-                                <ul class="dropdown-menu">
-                                    
-<li>
-    <a href="yandex-market-orders.html" class="dropdown-item active" aria-current="page">Яндекс Маркет — таблица заказов</a>
-</li>
-                                </ul>
-                            </li>
-                            <li class="nav-item">
-                                <a href="../contributing.html" class="nav-link">Как редактировать сайт</a>
-                            </li>
-                        </ul>
-
-                    <ul class="nav navbar-nav ms-md-auto">
-                        <li class="nav-item">
-                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
-                                <i class="fa fa-search"></i> Search
-                            </a>
-                        </li>
-                            <li class="nav-item">
-                                <a rel="prev" href="../index.html" class="nav-link">
-                                    <i class="fa fa-arrow-left"></i> Previous
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a rel="next" href="../contributing.html" class="nav-link">
-                                    Next <i class="fa fa-arrow-right"></i>
-                                </a>
-                            </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-        <div class="container">
-            <div class="row">
-                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
-    <div class="navbar-header">
-        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
-            <span class="fa fa-angle-down"></span>
-        </button>
-    </div>
 
     
-    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
-        <ul class="nav flex-column">
-            
-            <li class="nav-item" data-bs-level="1"><a href="#_1" class="nav-link">Яндекс Маркет: как строится таблица заказов</a>
-              <ul class="nav flex-column">
-            <li class="nav-item" data-bs-level="2"><a href="#_2" class="nav-link">Назначение и границы</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="2"><a href="#_3" class="nav-link">Короткая модель</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="2"><a href="#_4" class="nav-link">Поток данных</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="2"><a href="#_5" class="nav-link">Гранулярность и опасность двойного счёта</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="2"><a href="#_6" class="nav-link">Какие отчёты и столбцы используются</a>
-              <ul class="nav flex-column">
-            <li class="nav-item" data-bs-level="3"><a href="#united-orders" class="nav-link">Отчёт «Заказы» (united-orders)</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#united-netting" class="nav-link">Отчёт «Платежи» (united-netting)</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="2"><a href="#ym-55830644865" class="nav-link">Сквозной пример YM-55830644865</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="2"><a href="#ui-43" class="nav-link">Сводный список колонок (UI-43)</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="2"><a href="#_7" class="nav-link">Подробное описание колонок</a>
-              <ul class="nav flex-column">
-            <li class="nav-item" data-bs-level="3"><a href="#ym-01-created_at" class="nav-link">YM-01. Заказ создан — created_at</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-02-shipment_date" class="nav-link">YM-02. Дата отгрузки — shipment_date</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-03-seller_name" class="nav-link">YM-03. Магазин — seller_name</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-04-order_id_str" class="nav-link">YM-04. Номер заказа — order_id_str</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-05-offer-id-offer_id" class="nav-link">YM-05. Offer ID — offer_id</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-06-product_name" class="nav-link">YM-06. Наименование — product_name</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-07-order_status" class="nav-link">YM-07. Статус заказа — order_status</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-08-2-fulfillment_status" class="nav-link">YM-08. Статус заказа 2 — fulfillment_status</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-09-payment_status" class="nav-link">YM-09. Статус платежа — payment_status</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-10-quantity" class="nav-link">YM-10. Количество — quantity</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-11-supplier_name" class="nav-link">YM-11. Отправлено от/из — supplier_name</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-12-base_price_total" class="nav-link">YM-12. Цена закупки — base_price_total</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-13-effective_purchase_total" class="nav-link">YM-13. Факт. закупка — effective_purchase_total</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-14-ff_fee_total" class="nav-link">YM-14. Цена упаковки — ff_fee_total</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-15-socket_adapter_total" class="nav-link">YM-15. Цена переходника — socket_adapter_total</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-16-custom_delivery_fee_total" class="nav-link">YM-16. Доставка из Китая — custom_delivery_fee_total</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-17-price_with_margin" class="nav-link">YM-17. Цена + маржа — price_with_margin</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-18-our_margin" class="nav-link">YM-18. Маржа план ₽ — our_margin</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-19-margin_fact_rub" class="nav-link">YM-19. Маржа факт ₽ — margin_fact_rub</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-20-margin_plan_pct" class="nav-link">YM-20. Маржа план % (от цены продажи) — margin_plan_pct</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-21-margin_fact_pct" class="nav-link">YM-21. Маржа факт % (от цены продажи) — margin_fact_pct</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-22-margin_plan_on_cost_pct" class="nav-link">YM-22. Маржа план % (от закупки) — margin_plan_on_cost_pct</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-23-margin_fact_on_cost_pct" class="nav-link">YM-23. Маржа факт % (от закупки) — margin_fact_on_cost_pct</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-24-min_sell_price_total" class="nav-link">YM-24. Минимальная цена — min_sell_price_total</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-25-expected_profit" class="nav-link">YM-25. Ожидаемая прибыль — expected_profit</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-26-sell_price" class="nav-link">YM-26. Цена продажи — sell_price</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-27-sell_price-bonus_points" class="nav-link">YM-27. Субсидия ЯМ (справочно, в sell_price) — bonus_points</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-28-promo_discounts" class="nav-link">YM-28. Промо-расходы (наши баллы) — promo_discounts</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-29-diff_from_min_price" class="nav-link">YM-29. Разница от мин. цены — diff_from_min_price</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-30-calc_commissions" class="nav-link">YM-30. Расчётные комиссии — calc_commissions</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-31-margin_report-market_services" class="nav-link">YM-31. Комиссии (margin_report) — market_services</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-32-fact_commissions" class="nav-link">YM-32. Факт. комиссии (ЛК) — fact_commissions</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-33-income_after_fees" class="nav-link">YM-33. Доход за вычетом комиссий — income_after_fees</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-34-profit" class="nav-link">YM-34. Прибыль — profit</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-35-profit_vs_expected" class="nav-link">YM-35. Разница Прибыли Факт/Ожид — profit_vs_expected</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-36-income_after_fees_promo" class="nav-link">YM-36. Доход за вычетом комиссий и промо — income_after_fees_promo</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-37-profit_no_promo" class="nav-link">YM-37. Прибыль без учёта промо-расходов — profit_no_promo</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-38-seller_cancel_penalty" class="nav-link">YM-38. Штраф за отмену заказа — seller_cancel_penalty</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-39-late_ship_penalty" class="nav-link">YM-39. Штраф за позднюю отгрузку — late_ship_penalty</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-40-payout_if_paid" class="nav-link">YM-40. Нам перевели за заказ — payout_if_paid</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-41-expected_payout" class="nav-link">YM-41. Сумма выплаты (если нет даты, то ожидаемая) — expected_payout</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-42-last_payment_date" class="nav-link">YM-42. Дата выплаты — last_payment_date</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ym-43-actual_profit" class="nav-link">YM-43. Фактическая прибыль — actual_profit</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="2"><a href="#_8" class="nav-link">Исходные строки примера</a>
-              <ul class="nav flex-column">
-            <li class="nav-item" data-bs-level="3"><a href="#ya_orders" class="nav-link">ya_orders</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ya_order_items" class="nav-link">ya_order_items</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ya_order_margin_report" class="nav-link">ya_order_margin_report</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ya_order_transactions_report" class="nav-link">ya_order_transactions_report</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#_9" class="nav-link">Складская фактическая цена</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#ya_payments_reports" class="nav-link">ya_payments_reports</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="2"><a href="#_10" class="nav-link">Известные ограничения и ловушки</a>
-              <ul class="nav flex-column">
-            <li class="nav-item" data-bs-level="3"><a href="#_11" class="nav-link">Заказные деньги повторяются у каждой позиции</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#_12" class="nav-link">Основная прибыль не использует «Факт. комиссии (ЛК)»</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#_13" class="nav-link">«Фактическая прибыль» не учитывает промо</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#_14" class="nav-link">Упаковка и переходник берутся из текущих справочников</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#_15" class="nav-link">Китайская доставка зависит от локации магазина</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#_16" class="nav-link">Дата выплаты — гибрид двух отчётов</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#streamlit" class="nav-link">Кэш Streamlit</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="3"><a href="#_17" class="nav-link">Округление</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="2"><a href="#_18" class="nav-link">Диагностика расхождения</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="2"><a href="#_19" class="nav-link">Где менять поведение</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="2"><a href="#_20" class="nav-link">Зафиксированные ревизии источников</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-              </ul>
-            </li>
-        </ul>
-    </div>
-</div></div>
-                    <div class="col-md-9" role="main">
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
 
-<h1 id="_1">Яндекс Маркет: как строится таблица заказов</h1>
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../index.html" title="Wolle — гайды по аналитике" class="md-header__button md-logo" aria-label="Wolle — гайды по аналитике" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 17H7v-7h2zm4 0h-2V7h2zm4 0h-2v-4h2zm2 2H5V5h14v14.1M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Wolle — гайды по аналитике
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Яндекс Маркет — таблица заказов
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo"  aria-label="Включить тёмную тему"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Включить тёмную тему" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="indigo"  aria-label="Включить светлую тему"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Включить светлую тему" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Вкладки" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Главная
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="yandex-market-orders.html" class="md-tabs__link">
+          
+  
+  
+  Гайды
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../contributing.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Как редактировать сайт
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="Wolle — гайды по аналитике" class="md-nav__button md-logo" aria-label="Wolle — гайды по аналитике" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 17H7v-7h2zm4 0h-2V7h2zm4 0h-2v-4h2zm2 2H5V5h14v14.1M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2"/></svg>
+
+    </a>
+    Wolle — гайды по аналитике
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главная
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Гайды
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Гайды
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Яндекс Маркет — таблица заказов
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="yandex-market-orders.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Яндекс Маркет — таблица заказов
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Назначение и границы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Короткая модель
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Поток данных
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Гранулярность и опасность двойного счёта
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Какие отчёты и столбцы используются
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Какие отчёты и столбцы используются">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#united-orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Отчёт «Заказы» (united-orders)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#united-netting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Отчёт «Платежи» (united-netting)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ym-55830644865" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сквозной пример YM-55830644865
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ui-43" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сводный список колонок (UI-43)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Подробное описание колонок
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Подробное описание колонок">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ym-01-created_at" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-01. Заказ создан — created_at
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-02-shipment_date" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-02. Дата отгрузки — shipment_date
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-03-seller_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-03. Магазин — seller_name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-04-order_id_str" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-04. Номер заказа — order_id_str
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-05-offer-id-offer_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-05. Offer ID — offer_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-06-product_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-06. Наименование — product_name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-07-order_status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-07. Статус заказа — order_status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-08-2-fulfillment_status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-08. Статус заказа 2 — fulfillment_status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-09-payment_status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-09. Статус платежа — payment_status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-10-quantity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-10. Количество — quantity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-11-supplier_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-11. Отправлено от/из — supplier_name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-12-base_price_total" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-12. Цена закупки — base_price_total
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-13-effective_purchase_total" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-13. Факт. закупка — effective_purchase_total
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-14-ff_fee_total" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-14. Цена упаковки — ff_fee_total
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-15-socket_adapter_total" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-15. Цена переходника — socket_adapter_total
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-16-custom_delivery_fee_total" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-16. Доставка из Китая — custom_delivery_fee_total
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-17-price_with_margin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-17. Цена + маржа — price_with_margin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-18-our_margin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-18. Маржа план ₽ — our_margin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-19-margin_fact_rub" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-19. Маржа факт ₽ — margin_fact_rub
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-20-margin_plan_pct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-20. Маржа план % (от цены продажи) — margin_plan_pct
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-21-margin_fact_pct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-21. Маржа факт % (от цены продажи) — margin_fact_pct
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-22-margin_plan_on_cost_pct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-22. Маржа план % (от закупки) — margin_plan_on_cost_pct
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-23-margin_fact_on_cost_pct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-23. Маржа факт % (от закупки) — margin_fact_on_cost_pct
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-24-min_sell_price_total" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-24. Минимальная цена — min_sell_price_total
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-25-expected_profit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-25. Ожидаемая прибыль — expected_profit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-26-sell_price" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-26. Цена продажи — sell_price
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-27-sell_price-bonus_points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-27. Субсидия ЯМ (справочно, в sell_price) — bonus_points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-28-promo_discounts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-28. Промо-расходы (наши баллы) — promo_discounts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-29-diff_from_min_price" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-29. Разница от мин. цены — diff_from_min_price
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-30-calc_commissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-30. Расчётные комиссии — calc_commissions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-31-margin_report-market_services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-31. Комиссии (margin_report) — market_services
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-32-fact_commissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-32. Факт. комиссии (ЛК) — fact_commissions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-33-income_after_fees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-33. Доход за вычетом комиссий — income_after_fees
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-34-profit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-34. Прибыль — profit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-35-profit_vs_expected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-35. Разница Прибыли Факт/Ожид — profit_vs_expected
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-36-income_after_fees_promo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-36. Доход за вычетом комиссий и промо — income_after_fees_promo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-37-profit_no_promo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-37. Прибыль без учёта промо-расходов — profit_no_promo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-38-seller_cancel_penalty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-38. Штраф за отмену заказа — seller_cancel_penalty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-39-late_ship_penalty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-39. Штраф за позднюю отгрузку — late_ship_penalty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-40-payout_if_paid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-40. Нам перевели за заказ — payout_if_paid
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-41-expected_payout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-41. Сумма выплаты (если нет даты, то ожидаемая) — expected_payout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-42-last_payment_date" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-42. Дата выплаты — last_payment_date
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-43-actual_profit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-43. Фактическая прибыль — actual_profit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Исходные строки примера
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Исходные строки примера">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ya_orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ya_orders
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ya_order_items" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ya_order_items
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ya_order_margin_report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ya_order_margin_report
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ya_order_transactions_report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ya_order_transactions_report
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Складская фактическая цена
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ya_payments_reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ya_payments_reports
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Известные ограничения и ловушки
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Известные ограничения и ловушки">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Заказные деньги повторяются у каждой позиции
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Основная прибыль не использует «Факт. комиссии (ЛК)»
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        «Фактическая прибыль» не учитывает промо
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Упаковка и переходник берутся из текущих справочников
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Китайская доставка зависит от локации магазина
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Дата выплаты — гибрид двух отчётов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#streamlit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Кэш Streamlit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Округление
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Диагностика расхождения
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Где менять поведение
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Зафиксированные ревизии источников
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Как редактировать сайт
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Назначение и границы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Короткая модель
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Поток данных
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Гранулярность и опасность двойного счёта
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Какие отчёты и столбцы используются
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Какие отчёты и столбцы используются">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#united-orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Отчёт «Заказы» (united-orders)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#united-netting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Отчёт «Платежи» (united-netting)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ym-55830644865" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сквозной пример YM-55830644865
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ui-43" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сводный список колонок (UI-43)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Подробное описание колонок
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Подробное описание колонок">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ym-01-created_at" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-01. Заказ создан — created_at
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-02-shipment_date" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-02. Дата отгрузки — shipment_date
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-03-seller_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-03. Магазин — seller_name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-04-order_id_str" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-04. Номер заказа — order_id_str
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-05-offer-id-offer_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-05. Offer ID — offer_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-06-product_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-06. Наименование — product_name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-07-order_status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-07. Статус заказа — order_status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-08-2-fulfillment_status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-08. Статус заказа 2 — fulfillment_status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-09-payment_status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-09. Статус платежа — payment_status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-10-quantity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-10. Количество — quantity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-11-supplier_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-11. Отправлено от/из — supplier_name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-12-base_price_total" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-12. Цена закупки — base_price_total
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-13-effective_purchase_total" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-13. Факт. закупка — effective_purchase_total
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-14-ff_fee_total" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-14. Цена упаковки — ff_fee_total
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-15-socket_adapter_total" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-15. Цена переходника — socket_adapter_total
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-16-custom_delivery_fee_total" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-16. Доставка из Китая — custom_delivery_fee_total
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-17-price_with_margin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-17. Цена + маржа — price_with_margin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-18-our_margin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-18. Маржа план ₽ — our_margin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-19-margin_fact_rub" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-19. Маржа факт ₽ — margin_fact_rub
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-20-margin_plan_pct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-20. Маржа план % (от цены продажи) — margin_plan_pct
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-21-margin_fact_pct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-21. Маржа факт % (от цены продажи) — margin_fact_pct
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-22-margin_plan_on_cost_pct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-22. Маржа план % (от закупки) — margin_plan_on_cost_pct
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-23-margin_fact_on_cost_pct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-23. Маржа факт % (от закупки) — margin_fact_on_cost_pct
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-24-min_sell_price_total" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-24. Минимальная цена — min_sell_price_total
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-25-expected_profit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-25. Ожидаемая прибыль — expected_profit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-26-sell_price" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-26. Цена продажи — sell_price
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-27-sell_price-bonus_points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-27. Субсидия ЯМ (справочно, в sell_price) — bonus_points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-28-promo_discounts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-28. Промо-расходы (наши баллы) — promo_discounts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-29-diff_from_min_price" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-29. Разница от мин. цены — diff_from_min_price
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-30-calc_commissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-30. Расчётные комиссии — calc_commissions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-31-margin_report-market_services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-31. Комиссии (margin_report) — market_services
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-32-fact_commissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-32. Факт. комиссии (ЛК) — fact_commissions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-33-income_after_fees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-33. Доход за вычетом комиссий — income_after_fees
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-34-profit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-34. Прибыль — profit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-35-profit_vs_expected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-35. Разница Прибыли Факт/Ожид — profit_vs_expected
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-36-income_after_fees_promo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-36. Доход за вычетом комиссий и промо — income_after_fees_promo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-37-profit_no_promo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-37. Прибыль без учёта промо-расходов — profit_no_promo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-38-seller_cancel_penalty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-38. Штраф за отмену заказа — seller_cancel_penalty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-39-late_ship_penalty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-39. Штраф за позднюю отгрузку — late_ship_penalty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-40-payout_if_paid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-40. Нам перевели за заказ — payout_if_paid
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-41-expected_payout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-41. Сумма выплаты (если нет даты, то ожидаемая) — expected_payout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-42-last_payment_date" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-42. Дата выплаты — last_payment_date
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ym-43-actual_profit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YM-43. Фактическая прибыль — actual_profit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Исходные строки примера
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Исходные строки примера">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ya_orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ya_orders
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ya_order_items" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ya_order_items
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ya_order_margin_report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ya_order_margin_report
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ya_order_transactions_report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ya_order_transactions_report
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Складская фактическая цена
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ya_payments_reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ya_payments_reports
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Известные ограничения и ловушки
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Известные ограничения и ловушки">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Заказные деньги повторяются у каждой позиции
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Основная прибыль не использует «Факт. комиссии (ЛК)»
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        «Фактическая прибыль» не учитывает промо
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Упаковка и переходник берутся из текущих справочников
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Китайская доставка зависит от локации магазина
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Дата выплаты — гибрид двух отчётов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#streamlit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Кэш Streamlit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Округление
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Диагностика расхождения
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Где менять поведение
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Зафиксированные ревизии источников
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">Яндекс Маркет: как строится таблица заказов<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
 <blockquote>
 <p>Проверено 16 июля 2026 года по текущим локальным рабочим деревьям <code>wolle-economy-viewer</code>, <code>ya-reports</code>, <code>ya-updater</code> и <code>ya-order-notify</code>, а также read-only данным PostgreSQL. Пример во всех разделах — заказ <code>55830644865</code>.</p>
 </blockquote>
-<h2 id="_2">Назначение и границы</h2>
+<h2 id="_2">Назначение и границы<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>Гайд описывает вкладку <strong>«Яндекс Маркет»</strong> страницы <strong>«Заказы»</strong> проекта <code>wolle-economy-viewer</code> при включённом переключателе <strong>«Показать все колонки»</strong>. Авторитетный список — <code>DISPLAY_COLUMNS</code> в <code>src/wolle_economy/ui/columns.py</code>; на дату проверки в нём <strong>43 колонки</strong>.</p>
 <p>Здесь описано текущее фактическое поведение. Даже если название колонки допускает другое толкование, формула приводится именно такая, какую выполняет код.</p>
 <p>Не входят в область гайда: фильтры и верхние KPI страницы, вкладки других маркетплейсов, конкурентное ценообразование после создания заказа и бухгалтерское признание доходов.</p>
-<h2 id="_3">Короткая модель</h2>
+<h2 id="_3">Короткая модель<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p>Одна строка на экране — <strong>одна позиция <code>ya_order_items</code></strong>, а не один заказ. Основная финансовая модель такова:</p>
-<pre><code class="language-text">Цена продажи                    sell_price
+<div class="highlight"><pre><span></span><code>Цена продажи                    sell_price
 − комиссии ЯМ                   market_services
 = ожидаемая выплата             expected_payout
 + наши промо-списания           promo_discounts  (они отрицательные)
 − наши затраты                  our_costs
 = прибыль с учётом промо        profit
-</code></pre>
+</code></pre></div>
 <p>Где:</p>
-<pre><code class="language-text">our_costs = фактическая закупка доставленных единиц
+<div class="highlight"><pre><span></span><code>our_costs = фактическая закупка доставленных единиц
           + упаковка доставленных единиц
           + переходник доставленных единиц
-          + доставка из Китая доставленных единиц (только seller.location = 'CN')
-</code></pre>
+          + доставка из Китая доставленных единиц (только seller.location = &#39;CN&#39;)
+</code></pre></div>
 <p>Субсидия Яндекс Маркета (<code>bonus_points</code>) уже входит в <code>sell_price</code>. Повторно прибавлять её к прибыли нельзя.</p>
-<h2 id="_4">Поток данных</h2>
-<pre><code class="language-text">Yandex Partner API /v1/businesses/{businessId}/orders
+<h2 id="_4">Поток данных<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>Yandex Partner API /v1/businesses/{businessId}/orders
   └─ ya-order-notify → ya_orders + ya_order_items
        ├─ снимок закупочной цены, минимальной цены и плановых комиссий
        └─ ссылки на продавца, фид и товар
@@ -431,9 +2206,9 @@ wolle-economy-viewer
   ├─ loader.py: merge по item_id и ya_order_id
   ├─ economics.py: производные показатели
   └─ columns.py + table.py: порядок, подписи и форматирование
-</code></pre>
+</code></pre></div>
 <p><code>ya-updater</code> рассчитывает минимальную цену предложения по очень близкой формуле и ведёт историю цен. Однако значения конкретного заказа фиксируются при создании заказа проектом <code>ya-order-notify</code>; именно его снимок находится в <code>ya_order_items</code> и читается таблицей.</p>
-<h2 id="_5">Гранулярность и опасность двойного счёта</h2>
+<h2 id="_5">Гранулярность и опасность двойного счёта<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <p>Базовая строка — <code>e_com.ya_order_items.id</code>. К ней присоединяются поля разных уровней:</p>
 <table>
 <thead>
@@ -467,8 +2242,8 @@ wolle-economy-viewer
 </tbody>
 </table>
 <p>Для multi-item заказа текущий код <strong>не распределяет</strong> <code>sell_price</code> и <code>market_services</code> между позициями. Следовательно, <code>expected_payout</code>, <code>profit</code> и часть производных также повторяют заказные суммы в каждой позиции, но вычитают затраты конкретной позиции. Это ограничение нужно учитывать при экспорте и агрегации.</p>
-<h2 id="_6">Какие отчёты и столбцы используются</h2>
-<h3 id="united-orders">Отчёт «Заказы» (<code>united-orders</code>)</h3>
+<h2 id="_6">Какие отчёты и столбцы используются<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<h3 id="united-orders">Отчёт «Заказы» (<code>united-orders</code>)<a class="headerlink" href="#united-orders" title="Permanent link">&para;</a></h3>
 <p>Файл скачивает <code>ya-reports</code> через <code>POST /reports/united-orders/generate</code>.</p>
 <p>Лист <strong>«Услуги и маржа по заказам»</strong> парсится позиционно:</p>
 <table>
@@ -581,7 +2356,7 @@ wolle-economy-viewer
 </tr>
 </tbody>
 </table>
-<h3 id="united-netting">Отчёт «Платежи» (<code>united-netting</code>)</h3>
+<h3 id="united-netting">Отчёт «Платежи» (<code>united-netting</code>)<a class="headerlink" href="#united-netting" title="Permanent link">&para;</a></h3>
 <p>Файл скачивается через <code>POST /reports/united-netting/generate</code>. Лист <strong>«Отчёт о платежах»</strong> читается с <code>header=1</code> (Excel-строка 2):</p>
 <table>
 <thead>
@@ -662,7 +2437,7 @@ wolle-economy-viewer
 </tbody>
 </table>
 <p>Парсер ориентируется на позиции столбцов, а не на текст заголовка. При изменении формата Excel индексы требуется сверить в <code>ya-reports/backend/src/services/orders_to_db.py</code> и <code>payments_to_db.py</code>.</p>
-<h2 id="ym-55830644865">Сквозной пример YM-55830644865</h2>
+<h2 id="ym-55830644865">Сквозной пример YM-55830644865<a class="headerlink" href="#ym-55830644865" title="Permanent link">&para;</a></h2>
 <p>Заказ содержит одну позицию (<code>ya_order_items.id = 27032</code>, <code>quantity = 1</code>), поэтому заказные суммы не дублируются между товарами.</p>
 <table>
 <thead>
@@ -727,12 +2502,12 @@ wolle-economy-viewer
 </tbody>
 </table>
 <p>Проверка основной формулы:</p>
-<pre><code class="language-text">expected_payout = 2 340,00 − 382,01 = 1 957,99 ₽
+<div class="highlight"><pre><span></span><code>expected_payout = 2 340,00 − 382,01 = 1 957,99 ₽
 our_costs       = 820,00 + 50,00 + 0,00 + 0,00 = 870,00 ₽
 profit          = 1 957,99 − 798,06 − 870,00 = 289,93 ₽
 profit_no_promo = 1 957,99 − 870,00 = 1 087,99 ₽
-</code></pre>
-<h2 id="ui-43">Сводный список колонок (UI-43)</h2>
+</code></pre></div>
+<h2 id="ui-43">Сводный список колонок (UI-43)<a class="headerlink" href="#ui-43" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1009,40 +2784,40 @@ profit_no_promo = 1 957,99 − 870,00 = 1 087,99 ₽
 </tr>
 </tbody>
 </table>
-<h2 id="_7">Подробное описание колонок</h2>
-<h3 id="ym-01-created_at">YM-01. Заказ создан — <code>created_at</code></h3>
+<h2 id="_7">Подробное описание колонок<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<h3 id="ym-01-created_at">YM-01. Заказ создан — <code>created_at</code><a class="headerlink" href="#ym-01-created_at" title="Permanent link">&para;</a></h3>
 <p><strong>Источник.</strong> <code>e_com.ya_orders.created_at</code>. Поле заполняет <code>ya-order-notify</code> из <code>creationDate</code> ответа Yandex Partner API <code>POST /v1/businesses/{businessId}/orders</code>. Схема <code>Order</code> приводит время к UTC и убирает timezone перед записью; PostgreSQL в текущей базе возвращает timezone-aware значение.</p>
 <p><strong>Преобразование.</strong> SQL передаёт значение без вычислений. В таблице Streamlit применяется формат <code>DD.MM.YYYY HH:mm</code>. Конкретное отображаемое часовое смещение может зависеть от клиента; для сверки используйте значение БД в UTC.</p>
 <p><strong>Пример.</strong> Для заказа <code>55830644865</code>: <code>2026-04-06 21:24:03.930000+00:00</code>.</p>
-<h3 id="ym-02-shipment_date">YM-02. Дата отгрузки — <code>shipment_date</code></h3>
+<h3 id="ym-02-shipment_date">YM-02. Дата отгрузки — <code>shipment_date</code><a class="headerlink" href="#ym-02-shipment_date" title="Permanent link">&para;</a></h3>
 <p><strong>Источник.</strong> <code>e_com.ya_orders.shipment_date</code>, исходно <code>delivery.shipment.shipmentDate</code> заказа из Yandex Partner API. <code>ya-order-notify</code> также обновляет поле при изменении даты в API.</p>
 <p><strong>Преобразование.</strong> Расчёта нет; UI показывает только дату в формате <code>DD.MM.YYYY</code>. Пустое значение остаётся пустым.</p>
 <p><strong>Пример.</strong> <code>2026-04-09 00:00:00+00:00</code> → <code>09.04.2026</code>.</p>
-<h3 id="ym-03-seller_name">YM-03. Магазин — <code>seller_name</code></h3>
+<h3 id="ym-03-seller_name">YM-03. Магазин — <code>seller_name</code><a class="headerlink" href="#ym-03-seller_name" title="Permanent link">&para;</a></h3>
 <p><strong>Источник.</strong> <code>e_com.platform_sellers.seller_name</code>. Связь: <code>ya_orders.seller_id = platform_sellers.id</code> через обязательный <code>JOIN</code>.</p>
 <p><strong>Следствие JOIN.</strong> Если связанного продавца нет, позиция вообще не попадёт в таблицу, а не получит пустой магазин.</p>
 <p><strong>Пример.</strong> <code>seller_id = 2</code> → <code>ТехноПравда ЯНД</code>.</p>
-<h3 id="ym-04-order_id_str">YM-04. Номер заказа — <code>order_id_str</code></h3>
+<h3 id="ym-04-order_id_str">YM-04. Номер заказа — <code>order_id_str</code><a class="headerlink" href="#ym-04-order_id_str" title="Permanent link">&para;</a></h3>
 <p><strong>Источник.</strong> Число <code>e_com.ya_orders.order_id</code>, пришедшее из <code>orderId</code> Yandex Partner API.</p>
 <p><strong>Формула.</strong> После загрузки Python выполняет:</p>
-<pre><code class="language-python">df[&quot;order_id_str&quot;] = df[&quot;order_id&quot;].astype(str)
-</code></pre>
+<div class="highlight"><pre><span></span><code><span class="n">df</span><span class="p">[</span><span class="s2">&quot;order_id_str&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;order_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
+</code></pre></div>
 <p>Преобразование в строку предотвращает научную запись и форматирование длинного идентификатора как числа.</p>
 <p><strong>Пример.</strong> <code>55830644865</code> → строка <code>"55830644865"</code>.</p>
-<h3 id="ym-05-offer-id-offer_id">YM-05. Offer ID — <code>offer_id</code></h3>
+<h3 id="ym-05-offer-id-offer_id">YM-05. Offer ID — <code>offer_id</code><a class="headerlink" href="#ym-05-offer-id-offer_id" title="Permanent link">&para;</a></h3>
 <p><strong>Источник.</strong> <code>e_com.ya_order_items.offer_id</code>; исходное поле API — <code>items[].offerId</code>. Это идентификатор предложения магазина, а не <code>marketSku</code> и не внутренний <code>item_id</code> Яндекса.</p>
 <p><strong>Пример.</strong> <code>BRITVS100</code>.</p>
-<h3 id="ym-06-product_name">YM-06. Наименование — <code>product_name</code></h3>
+<h3 id="ym-06-product_name">YM-06. Наименование — <code>product_name</code><a class="headerlink" href="#ym-06-product_name" title="Permanent link">&para;</a></h3>
 <p><strong>Источник.</strong> Не <code>ya_order_items.offer_name</code>. Используется текущее внутреннее название группы товара:</p>
-<pre><code class="language-text">ya_order_items.feed_item_id
+<div class="highlight"><pre><span></span><code>ya_order_items.feed_item_id
 → yandex_feed_items.id
 → yandex_feed_items.unique_product_group_id
 → unique_product_groups.id
 → unique_product_groups.name
-</code></pre>
+</code></pre></div>
 <p>Оба соединения обязательные. Если фид или группа удалены физически, позиция исчезнет из результата. Переименование <code>unique_product_groups.name</code> изменит отображение старых заказов, потому что это не снимок на дату заказа.</p>
 <p><strong>Пример.</strong> <code>Электробритва Xiaomi Mijia Electric Shaver S100 (MSX201/NUN4062CN) CN</code>.</p>
-<h3 id="ym-07-order_status">YM-07. Статус заказа — <code>order_status</code></h3>
+<h3 id="ym-07-order_status">YM-07. Статус заказа — <code>order_status</code><a class="headerlink" href="#ym-07-order_status" title="Permanent link">&para;</a></h3>
 <p>Это наиболее подробный статус позиции из транзакционного отчёта с fallback на технический API-статус заказа.</p>
 <p><strong>Источники.</strong> <code>e_com.ya_order_transactions_report.status</code> и <code>e_com.ya_orders.status</code>.</p>
 <p><strong>Агрегация транзакций по <code>ya_order_items_id</code>.</strong> У одной позиции может быть несколько транзакций. SQL формирует <code>tr.status</code>:</p>
@@ -1052,45 +2827,45 @@ profit_no_promo = 1 957,99 − 870,00 = 1 087,99 ₽
 <li>если возвратных нет — <code>MAX(status)</code>.</li>
 </ol>
 <p>Итоговая формула:</p>
-<pre><code class="language-sql">COALESCE(tr.status, o.status)
-</code></pre>
+<div class="highlight"><pre><span></span><code><span class="k">COALESCE</span><span class="p">(</span><span class="n">tr</span><span class="p">.</span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">status</span><span class="p">)</span>
+</code></pre></div>
 <p>В отчёте это поле берётся с листа <strong>«Транзакции по заказам и товарам»</strong>, Excel-столбец Y (<code>iloc[24]</code>). Если транзакционный отчёт ещё не загружен, показывается код API вроде <code>DELIVERED</code>.</p>
 <p><strong>Пример.</strong> <code>ya_order_transactions_report.status = 'Доставлен покупателю'</code>, поэтому UI показывает <code>Доставлен покупателю</code>, а не <code>ya_orders.status = 'DELIVERED'</code>.</p>
-<h3 id="ym-08-2-fulfillment_status">YM-08. Статус заказа 2 — <code>fulfillment_status</code></h3>
+<h3 id="ym-08-2-fulfillment_status">YM-08. Статус заказа 2 — <code>fulfillment_status</code><a class="headerlink" href="#ym-08-2-fulfillment_status" title="Permanent link">&para;</a></h3>
 <p>Это нормализованный финансовый статус заказа.</p>
 <p><strong>Приоритет:</strong></p>
-<pre><code class="language-sql">COALESCE(
-  CASE WHEN tr.status = 'Частично возвращён'
-       THEN 'Частично возвращён' END,
-  ya_order_margin_report.status,
-  русская_расшифровка(ya_orders.status)
-)
-</code></pre>
+<div class="highlight"><pre><span></span><code><span class="k">COALESCE</span><span class="p">(</span>
+<span class="w">  </span><span class="k">CASE</span><span class="w"> </span><span class="k">WHEN</span><span class="w"> </span><span class="n">tr</span><span class="p">.</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Частично возвращён&#39;</span>
+<span class="w">       </span><span class="k">THEN</span><span class="w"> </span><span class="s1">&#39;Частично возвращён&#39;</span><span class="w"> </span><span class="k">END</span><span class="p">,</span>
+<span class="w">  </span><span class="n">ya_order_margin_report</span><span class="p">.</span><span class="n">status</span><span class="p">,</span>
+<span class="w">  </span><span class="err">русская</span><span class="n">_расшифровка</span><span class="p">(</span><span class="n">ya_orders</span><span class="p">.</span><span class="n">status</span><span class="p">)</span>
+<span class="p">)</span>
+</code></pre></div>
 <p>Частичный возврат намеренно сильнее <code>margin_report</code>: отчёт о марже иногда продолжает показывать <code>Доставлен</code>. Если <code>margin_report</code> отсутствует, коды API преобразуются: <code>DELIVERED → Доставлен</code>, <code>CANCELLED → Отменён</code>, <code>DELIVERY → В доставке</code>, <code>PROCESSING → В обработке</code>, <code>PICKUP → Самовывоз</code>; неизвестный код остаётся как есть.</p>
 <p><strong>Отчёт.</strong> <code>ya_order_margin_report.status</code> приходит с листа <strong>«Услуги и маржа по заказам»</strong>, Excel-столбец J (<code>iloc[9]</code>).</p>
 <p><strong>Пример.</strong> <code>margin_report.status = 'Доставлен'</code>, возврата нет → <code>Доставлен</code>.</p>
-<h3 id="ym-09-payment_status">YM-09. Статус платежа — <code>payment_status</code></h3>
+<h3 id="ym-09-payment_status">YM-09. Статус платежа — <code>payment_status</code><a class="headerlink" href="#ym-09-payment_status" title="Permanent link">&para;</a></h3>
 <p><strong>Источник.</strong> <code>e_com.ya_order_margin_report.payment_status</code>, лист <strong>«Услуги и маржа по заказам»</strong>, Excel-столбец Q (<code>iloc[16]</code>).</p>
 <p><strong>Преобразование.</strong> Нет. Если отчёт отсутствует, значение <code>NULL</code>. Статусы <code>Переведён</code> и <code>Удержан из платежей покупателей</code> считаются оплаченными при расчёте <code>payout_if_paid</code> и <code>actual_profit</code>.</p>
 <p><strong>Пример.</strong> <code>Переведён</code>.</p>
-<h3 id="ym-10-quantity">YM-10. Количество — <code>quantity</code></h3>
+<h3 id="ym-10-quantity">YM-10. Количество — <code>quantity</code><a class="headerlink" href="#ym-10-quantity" title="Permanent link">&para;</a></h3>
 <p><strong>Источник.</strong> <code>e_com.ya_order_items.count</code>, исходное <code>items[].count</code> Yandex Partner API.</p>
 <p><strong>Использование.</strong> Количество не только отображается: им умножаются плановая закупка, упаковка, переходник, китайская доставка и минимальная цена. Для затрат при частичном возврате вместо него может использоваться <code>tr_delivered_quantity</code>.</p>
 <p><strong>Пример.</strong> <code>1</code>.</p>
-<h3 id="ym-11-supplier_name">YM-11. Отправлено от/из — <code>supplier_name</code></h3>
+<h3 id="ym-11-supplier_name">YM-11. Отправлено от/из — <code>supplier_name</code><a class="headerlink" href="#ym-11-supplier_name" title="Permanent link">&para;</a></h3>
 <p><strong>Источник.</strong> <code>e_com.ya_order_items.supplier_name</code>. Это снимок выбора источника товара в момент создания заказа, сохранённый <code>ya-order-notify</code>, а не вычисление <code>wolle-economy-viewer</code> и не фактический поставщик из <code>order_to_supplier</code>.</p>
 <p><code>ItemsCalculator</code> выбирает склад либо предложение поставщика. Для внешнего поставщика выбирается минимальная доступная цена; при отсутствии доступных остатков может использоваться последнее известное предложение. Вместе с ценой в позицию записывается имя поставщика.</p>
 <p><strong>Ограничение.</strong> Фактический товар позднее может быть взят с другого складского прихода; колонка всё равно показывает первоначальный снимок. Для фактической цены используется отдельная складская цепочка в следующей колонке.</p>
 <p><strong>Пример.</strong> <code>Opt-instock</code>.</p>
-<h3 id="ym-12-base_price_total">YM-12. Цена закупки — <code>base_price_total</code></h3>
+<h3 id="ym-12-base_price_total">YM-12. Цена закупки — <code>base_price_total</code><a class="headerlink" href="#ym-12-base_price_total" title="Permanent link">&para;</a></h3>
 <p>Это <strong>плановая</strong> закупка всей позиции по снимку на момент заказа.</p>
 <p><strong>Исходное поле.</strong> <code>e_com.ya_order_items.base_price</code> — цена одной единицы, выбранная <code>ya-order-notify</code> при создании заказа. Для рублёвого предложения это цена поставщика; для валютного предложения <code>ItemsCalculator</code> переводит цену в рубли по используемым им курсам и сохраняет результат. Значение приводится к целому перед записью.</p>
 <p><strong>Формула:</strong></p>
-<pre><code class="language-text">base_price_total = ya_order_items.base_price × quantity
-</code></pre>
+<div class="highlight"><pre><span></span><code>base_price_total = ya_order_items.base_price × quantity
+</code></pre></div>
 <p>Эта колонка не заменяется фактической закупкой и используется как база плановой маржи.</p>
 <p><strong>Пример.</strong> <code>900 × 1 = 900,00 ₽</code>.</p>
-<h3 id="ym-13-effective_purchase_total">YM-13. Факт. закупка — <code>effective_purchase_total</code></h3>
+<h3 id="ym-13-effective_purchase_total">YM-13. Факт. закупка — <code>effective_purchase_total</code><a class="headerlink" href="#ym-13-effective_purchase_total" title="Permanent link">&para;</a></h3>
 <p><strong>Назначение.</strong> Максимально близкая к реально понесённой закупочной стоимости сумма всей позиции.</p>
 <p><strong>Источник фактической цены.</strong> <code>e_com.order_to_supplier.ru_custom_price</code> или <code>ru_price</code>, найденные через <code>all_split_orders</code> и движения склада:</p>
 <ol>
@@ -1104,142 +2879,142 @@ profit_no_promo = 1 957,99 − 870,00 = 1 087,99 ₽
 </ol>
 <p>Из-за нескольких split-заказов SQL использует <code>DISTINCT ON (ya_order_items.id)</code>.</p>
 <p><strong>Формула отображаемой суммы:</strong></p>
-<pre><code class="language-text">если supplier_price_fact &gt; 0:
+<div class="highlight"><pre><span></span><code>если supplier_price_fact &gt; 0:
     effective_purchase_total = supplier_price_fact × quantity
 иначе:
     effective_purchase_total = base_price_total
-</code></pre>
+</code></pre></div>
 <p><strong>Важно для возвратов.</strong> Сама отображаемая колонка всегда умножается на полное <code>quantity</code>. Но <code>our_costs</code> и прибыль при частичном возврате считают закупку только доставленных единиц.</p>
 <p><strong>Пример.</strong> Для split-заказа <code>58908</code> найден <code>order_to_supplier.id = 56074</code>: <code>ru_custom_price = NULL</code>, <code>ru_price = 820</code>. Поэтому <code>820 × 1 = 820,00 ₽</code>, а плановые <code>900 ₽</code> не используются в фактических затратах.</p>
-<h3 id="ym-14-ff_fee_total">YM-14. Цена упаковки — <code>ff_fee_total</code></h3>
+<h3 id="ym-14-ff_fee_total">YM-14. Цена упаковки — <code>ff_fee_total</code><a class="headerlink" href="#ym-14-ff_fee_total" title="Permanent link">&para;</a></h3>
 <p><strong>Источник за единицу.</strong> Текущая справочная ставка <code>e_com.ff_fees.value</code> через цепочку:</p>
-<pre><code class="language-text">ya_order_items.feed_item_id
+<div class="highlight"><pre><span></span><code>ya_order_items.feed_item_id
 → yandex_feed_items.market_modifier_yandex_id
 → market_modifier_yandex.ff_fees_id
 → ff_fees.value
-</code></pre>
+</code></pre></div>
 <p>Соединения с модификатором и ставкой — <code>LEFT JOIN</code>, пустое значение превращается в <code>0</code>.</p>
 <p><strong>Формула:</strong></p>
-<pre><code class="language-text">ff_fee_total = COALESCE(ff_fees.value, 0) × quantity
-</code></pre>
+<div class="highlight"><pre><span></span><code>ff_fee_total = COALESCE(ff_fees.value, 0) × quantity
+</code></pre></div>
 <p><strong>Нюанс истории.</strong> В <code>ya_order_items.markup_ff_fees_amount</code> также хранится снимок упаковки при создании заказа, но <code>wolle-economy-viewer</code> его для этой колонки не читает. Если справочник изменился, старый заказ на экране может пересчитаться по новой ставке.</p>
 <p><strong>Пример.</strong> Текущая ставка <code>50 ₽</code>; снимок заказа тоже <code>50 ₽</code>: <code>50 × 1 = 50,00 ₽</code>.</p>
-<h3 id="ym-15-socket_adapter_total">YM-15. Цена переходника — <code>socket_adapter_total</code></h3>
+<h3 id="ym-15-socket_adapter_total">YM-15. Цена переходника — <code>socket_adapter_total</code><a class="headerlink" href="#ym-15-socket_adapter_total" title="Permanent link">&para;</a></h3>
 <p><strong>Источник за единицу.</strong> <code>e_com.socket_adapter_fee.value</code> через <code>yandex_feed_items → market_modifier_yandex.socket_adapter_fee_id</code>. Пустое значение становится нулём.</p>
 <p><strong>Формула:</strong></p>
-<pre><code class="language-text">socket_adapter_total = COALESCE(socket_adapter_fee.value, 0) × quantity
-</code></pre>
+<div class="highlight"><pre><span></span><code>socket_adapter_total = COALESCE(socket_adapter_fee.value, 0) × quantity
+</code></pre></div>
 <p>Как и упаковка, это текущая справочная ставка, хотя в <code>ya_order_items.markup_socket_adapter_fee_amount</code> существует исторический снимок.</p>
 <p><strong>Пример.</strong> Ссылка на ставку отсутствует, снимок равен <code>0</code>: <code>0 × 1 = 0,00 ₽</code>.</p>
-<h3 id="ym-16-custom_delivery_fee_total">YM-16. Доставка из Китая — <code>custom_delivery_fee_total</code></h3>
+<h3 id="ym-16-custom_delivery_fee_total">YM-16. Доставка из Китая — <code>custom_delivery_fee_total</code><a class="headerlink" href="#ym-16-custom_delivery_fee_total" title="Permanent link">&para;</a></h3>
 <p><strong>Исходное значение за единицу.</strong> <code>e_com.ya_order_items.markup_custom_delivery_fee_value_amount</code>, сохранённое <code>ya-order-notify</code> из <code>market_modifier_yandex.delivery_fee_value</code>, когда включён <code>is_need_custom_delivery_value</code>.</p>
 <p><strong>Условие:</strong></p>
-<pre><code class="language-text">если platform_sellers.location = 'CN':
+<div class="highlight"><pre><span></span><code>если platform_sellers.location = &#39;CN&#39;:
     custom_delivery_fee_total = markup_custom_delivery_fee_value_amount × quantity
 иначе:
     custom_delivery_fee_total = 0
-</code></pre>
+</code></pre></div>
 <p>Для RU-магазина эта надбавка трактуется как доставка ЯМ, уже содержащаяся в <code>market_services</code>, и не считается нашим отдельным расходом. Для CN-магазина это собственная доставка из Китая и она входит в <code>our_costs</code>.</p>
 <p><strong>Пример.</strong> В позиции сохранено <code>410 ₽</code>, но <code>platform_sellers.location = 'RU'</code>, поэтому UI показывает <code>0,00 ₽</code>. Это намеренное обнуление, а не отсутствие исходного значения.</p>
-<h3 id="ym-17-price_with_margin">YM-17. Цена + маржа — <code>price_with_margin</code></h3>
+<h3 id="ym-17-price_with_margin">YM-17. Цена + маржа — <code>price_with_margin</code><a class="headerlink" href="#ym-17-price_with_margin" title="Permanent link">&para;</a></h3>
 <p>Плановая закупка с нашей процентной маржой, без комиссий ЯМ, упаковки и прочих надбавок.</p>
-<pre><code class="language-text">price_with_margin = base_price_total × (1 + margin_percent / 100)
-</code></pre>
+<div class="highlight"><pre><span></span><code>price_with_margin = base_price_total × (1 + margin_percent / 100)
+</code></pre></div>
 <p><code>margin_percent</code> берётся из <code>e_com.ya_order_items.margin_percent</code>. При создании заказа это сумма базового множителя, рассчитанного по категории/магазину/остаткам, и дополнительной маржинальности группы товара; для товара не со склада дополнительная маржинальность обнуляется.</p>
 <p><strong>Пример.</strong> <code>900 × (1 + 29 / 100) = 1 161,00 ₽</code>.</p>
-<h3 id="ym-18-our_margin">YM-18. Маржа план ₽ — <code>our_margin</code></h3>
+<h3 id="ym-18-our_margin">YM-18. Маржа план ₽ — <code>our_margin</code><a class="headerlink" href="#ym-18-our_margin" title="Permanent link">&para;</a></h3>
 <p>Плановая рублёвая маржа на плановой закупке:</p>
-<pre><code class="language-text">our_margin = base_price_total × margin_percent / 100
-</code></pre>
+<div class="highlight"><pre><span></span><code>our_margin = base_price_total × margin_percent / 100
+</code></pre></div>
 <p>Если <code>margin_percent</code> пуст, Python подставляет <code>0</code>.</p>
 <p><strong>Пример.</strong> <code>900 × 29% = 261,00 ₽</code>.</p>
-<h3 id="ym-19-margin_fact_rub">YM-19. Маржа факт ₽ — <code>margin_fact_rub</code></h3>
+<h3 id="ym-19-margin_fact_rub">YM-19. Маржа факт ₽ — <code>margin_fact_rub</code><a class="headerlink" href="#ym-19-margin_fact_rub" title="Permanent link">&para;</a></h3>
 <p>Это алиас уже рассчитанной колонки <code>profit</code>:</p>
-<pre><code class="language-python">df[&quot;margin_fact_rub&quot;] = df[&quot;profit&quot;]
-</code></pre>
+<div class="highlight"><pre><span></span><code><span class="n">df</span><span class="p">[</span><span class="s2">&quot;margin_fact_rub&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;profit&quot;</span><span class="p">]</span>
+</code></pre></div>
 <p>То есть «фактическая маржа» здесь учитывает <code>market_services</code>, наши промо-списания и <code>our_costs</code>, но не использует <code>fact_commissions</code>. Подробная формула приведена в разделе <a href="#ym-34-profit">«Прибыль»</a>.</p>
 <p><strong>Пример.</strong> <code>289,93 ₽</code>.</p>
-<h3 id="ym-20-margin_plan_pct">YM-20. Маржа план % (от цены продажи) — <code>margin_plan_pct</code></h3>
-<pre><code class="language-text">margin_plan_pct = round(our_margin / sell_price × 100, 2)
-</code></pre>
+<h3 id="ym-20-margin_plan_pct">YM-20. Маржа план % (от цены продажи) — <code>margin_plan_pct</code><a class="headerlink" href="#ym-20-margin_plan_pct" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>margin_plan_pct = round(our_margin / sell_price × 100, 2)
+</code></pre></div>
 <p>При <code>sell_price = 0</code> знаменатель заменяется на <code>NaN</code>, поэтому результат пустой, а не бесконечность.</p>
 <p><strong>Пример.</strong> <code>261 / 2 340 × 100 = 11,1538…%</code> → в данных <code>11,15%</code>, UI форматирует одним знаком как <code>11,2 %</code>.</p>
-<h3 id="ym-21-margin_fact_pct">YM-21. Маржа факт % (от цены продажи) — <code>margin_fact_pct</code></h3>
+<h3 id="ym-21-margin_fact_pct">YM-21. Маржа факт % (от цены продажи) — <code>margin_fact_pct</code><a class="headerlink" href="#ym-21-margin_fact_pct" title="Permanent link">&para;</a></h3>
 <p>Сначала вычисляется техническая <code>margin_pct</code>, затем копируется:</p>
-<pre><code class="language-text">margin_fact_pct = round(profit / sell_price × 100, 2)
-</code></pre>
+<div class="highlight"><pre><span></span><code>margin_fact_pct = round(profit / sell_price × 100, 2)
+</code></pre></div>
 <p><strong>Пример.</strong> <code>289,93 / 2 340 × 100 = 12,390…%</code> → <code>12,39%</code>, в UI <code>12,4 %</code>.</p>
-<h3 id="ym-22-margin_plan_on_cost_pct">YM-22. Маржа план % (от закупки) — <code>margin_plan_on_cost_pct</code></h3>
-<pre><code class="language-text">margin_plan_on_cost_pct = round(our_margin / base_price_total × 100, 2)
-</code></pre>
+<h3 id="ym-22-margin_plan_on_cost_pct">YM-22. Маржа план % (от закупки) — <code>margin_plan_on_cost_pct</code><a class="headerlink" href="#ym-22-margin_plan_on_cost_pct" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>margin_plan_on_cost_pct = round(our_margin / base_price_total × 100, 2)
+</code></pre></div>
 <p>При ненулевой закупке это восстанавливает <code>ya_order_items.margin_percent</code>. База — плановая, а не фактическая закупка.</p>
 <p><strong>Пример.</strong> <code>261 / 900 × 100 = 29,00%</code>.</p>
-<h3 id="ym-23-margin_fact_on_cost_pct">YM-23. Маржа факт % (от закупки) — <code>margin_fact_on_cost_pct</code></h3>
-<pre><code class="language-text">margin_fact_on_cost_pct = round(profit / base_price_total × 100, 2)
-</code></pre>
+<h3 id="ym-23-margin_fact_on_cost_pct">YM-23. Маржа факт % (от закупки) — <code>margin_fact_on_cost_pct</code><a class="headerlink" href="#ym-23-margin_fact_on_cost_pct" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>margin_fact_on_cost_pct = round(profit / base_price_total × 100, 2)
+</code></pre></div>
 <p>Название «от закупки» означает деление именно на <strong>плановую</strong> <code>base_price_total</code>, даже когда для прибыли применяется более низкая фактическая закупка.</p>
 <p><strong>Пример.</strong> <code>289,93 / 900 × 100 = 32,214…%</code> → <code>32,21%</code>, в UI <code>32,2 %</code>.</p>
-<h3 id="ym-24-min_sell_price_total">YM-24. Минимальная цена — <code>min_sell_price_total</code></h3>
+<h3 id="ym-24-min_sell_price_total">YM-24. Минимальная цена — <code>min_sell_price_total</code><a class="headerlink" href="#ym-24-min_sell_price_total" title="Permanent link">&para;</a></h3>
 <p><strong>Источник за единицу.</strong> <code>e_com.ya_order_items.final_price</code>. Это снимок минимально допустимой цены, рассчитанный <code>ya-order-notify</code> в момент создания заказа. Поле <code>modifier_price</code> в текущей записи содержит то же значение, но viewer читает именно <code>final_price</code>.</p>
 <p>Упрощённо расчёт снимка включает закупку, плановую маржу, упаковку, обработку, приём платежа, переходник/доставку при необходимости, категорийную комиссию, перевод платежа и ограниченную минимумом/максимумом доставку. Затем итог приводится к целому. <code>ya-updater</code> использует родственную логику для последующих обновлений цены.</p>
 <p><strong>Формула таблицы:</strong></p>
-<pre><code class="language-text">min_sell_price_total = ya_order_items.final_price × quantity
-</code></pre>
+<div class="highlight"><pre><span></span><code>min_sell_price_total = ya_order_items.final_price × quantity
+</code></pre></div>
 <p><strong>Пример.</strong> <code>2 340 × 1 = 2 340,00 ₽</code>.</p>
-<h3 id="ym-25-expected_profit">YM-25. Ожидаемая прибыль — <code>expected_profit</code></h3>
-<pre><code class="language-text">expected_profit = expected_payout − our_costs
-</code></pre>
+<h3 id="ym-25-expected_profit">YM-25. Ожидаемая прибыль — <code>expected_profit</code><a class="headerlink" href="#ym-25-expected_profit" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>expected_profit = expected_payout − our_costs
+</code></pre></div>
 <p><code>promo_discounts</code> в ожидаемую прибыль не входит. <code>our_costs</code> считается по доставленному количеству:</p>
-<pre><code class="language-text">delivered_q = tr_delivered_quantity, если транзакционный отчёт существует
+<div class="highlight"><pre><span></span><code>delivered_q = tr_delivered_quantity, если транзакционный отчёт существует
               иначе quantity
 
 our_costs = effective_purchase_price_per_unit × delivered_q
           + ff_fee × delivered_q
           + socket_adapter_fee × delivered_q
           + custom_delivery_fee × delivered_q, только для CN
-</code></pre>
+</code></pre></div>
 <p>Для частичного возврата возвращённые единицы не считаются потерянной закупкой: предполагается, что товар вернулся на склад.</p>
 <p><strong>Пример.</strong> <code>1 957,99 − 870,00 = 1 087,99 ₽</code>.</p>
-<h3 id="ym-26-sell_price">YM-26. Цена продажи — <code>sell_price</code></h3>
+<h3 id="ym-26-sell_price">YM-26. Цена продажи — <code>sell_price</code><a class="headerlink" href="#ym-26-sell_price" title="Permanent link">&para;</a></h3>
 <p><strong>Основной источник.</strong> <code>e_com.ya_order_margin_report.sell_price</code>, лист <strong>«Услуги и маржа по заказам»</strong>, Excel-столбец N (<code>iloc[13]</code>). Это сумма, которую ЯМ признаёт продажей: платёж покупателя плюс субсидия Маркета.</p>
 <p><strong>Fallback при отсутствии margin report:</strong></p>
-<pre><code class="language-text">sell_price = (ya_order_items.buyer_price + ya_order_items.subsidy) × quantity
-</code></pre>
+<div class="highlight"><pre><span></span><code>sell_price = (ya_order_items.buyer_price + ya_order_items.subsidy) × quantity
+</code></pre></div>
 <p>После этого для частичного возврата вычитается сумма <code>sell_price</code> возвратных строк <code>ya_order_transactions_report</code>. Возвратные строки определяются по статусам <code>Возврат оформлен</code> и <code>Невыкуп передан вам</code>. Нельзя вычитать только <code>customer_refund_amount</code>: оно не включает возвращаемую субсидию.</p>
-<pre><code class="language-text">sell_price_final = sell_price − SUM(transaction.sell_price для возвратов)
-</code></pre>
+<div class="highlight"><pre><span></span><code>sell_price_final = sell_price − SUM(transaction.sell_price для возвратов)
+</code></pre></div>
 <p><strong>Гранулярность.</strong> <code>margin_report.sell_price</code> относится ко всему заказу и повторяется у каждой позиции multi-item заказа.</p>
 <p><strong>Пример.</strong> Margin report содержит <code>2 340,00 ₽</code>, возвратов нет. В транзакционном отчёте эта сумма раскладывается как <code>customer_payment_amount = 1 601 ₽</code> и <code>bonuses = 739 ₽</code>: <code>1 601 + 739 = 2 340 ₽</code>.</p>
-<h3 id="ym-27-sell_price-bonus_points">YM-27. Субсидия ЯМ (справочно, в sell_price) — <code>bonus_points</code></h3>
+<h3 id="ym-27-sell_price-bonus_points">YM-27. Субсидия ЯМ (справочно, в sell_price) — <code>bonus_points</code><a class="headerlink" href="#ym-27-sell_price-bonus_points" title="Permanent link">&para;</a></h3>
 <p><strong>Источник.</strong> Сумма <code>e_com.ya_order_transactions_report.bonuses</code> по позиции. В Excel это лист <strong>«Транзакции по заказам и товарам»</strong>, столбец AJ (<code>iloc[35]</code>).</p>
-<pre><code class="language-text">bonus_points = SUM(transactions.bonuses по ya_order_items_id)
-</code></pre>
+<div class="highlight"><pre><span></span><code>bonus_points = SUM(transactions.bonuses по ya_order_items_id)
+</code></pre></div>
 <p>Это скидка/субсидия за счёт ЯМ. Она уже включена в <code>sell_price</code> и показывается только для объяснения состава цены. Прибавление к доходу или прибыли создаст двойной счёт.</p>
 <p><strong>Пример.</strong> <code>739,00 ₽</code>; проверка: <code>1 601 ₽</code> покупателя + <code>739 ₽</code> субсидии = <code>2 340 ₽</code> продажи.</p>
-<h3 id="ym-28-promo_discounts">YM-28. Промо-расходы (наши баллы) — <code>promo_discounts</code></h3>
+<h3 id="ym-28-promo_discounts">YM-28. Промо-расходы (наши баллы) — <code>promo_discounts</code><a class="headerlink" href="#ym-28-promo_discounts" title="Permanent link">&para;</a></h3>
 <p><strong>Источник.</strong> Агрегат <code>e_com.ya_payments_reports.transaction_amount</code> по заказу. Значение намеренно остаётся отрицательным.</p>
 <p>Поддерживаются два формата отчёта:</p>
-<pre><code class="language-sql">SUM(CASE
-  WHEN transaction_source = 'Скидка за участие в совместных акциях'
-    OR (transaction_source IS NULL AND payment_status = 'Списание')
-  THEN transaction_amount
-  ELSE 0
-END)
-</code></pre>
+<div class="highlight"><pre><span></span><code><span class="k">SUM</span><span class="p">(</span><span class="k">CASE</span>
+<span class="w">  </span><span class="k">WHEN</span><span class="w"> </span><span class="n">transaction_source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Скидка за участие в совместных акциях&#39;</span>
+<span class="w">    </span><span class="k">OR</span><span class="w"> </span><span class="p">(</span><span class="n">transaction_source</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">payment_status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Списание&#39;</span><span class="p">)</span>
+<span class="w">  </span><span class="k">THEN</span><span class="w"> </span><span class="n">transaction_amount</span>
+<span class="w">  </span><span class="k">ELSE</span><span class="w"> </span><span class="mi">0</span>
+<span class="k">END</span><span class="p">)</span>
+</code></pre></div>
 <p>В Excel используются лист <strong>«Отчёт о платежах»</strong>, сумма из U (<code>iloc[20]</code>), источник W (<code>iloc[22]</code>) и статус X (<code>iloc[23]</code>).</p>
 <p><strong>Пример.</strong> Старый формат содержит два списания: <code>−126,25 ₽</code> («Буст продаж») и <code>−671,81 ₽</code> («Размещение товарных предложений»). Сумма: <code>−798,06 ₽</code>.</p>
-<h3 id="ym-29-diff_from_min_price">YM-29. Разница от мин. цены — <code>diff_from_min_price</code></h3>
-<pre><code class="language-text">diff_from_min_price = COALESCE(sell_price, 0) − min_sell_price_total
-</code></pre>
+<h3 id="ym-29-diff_from_min_price">YM-29. Разница от мин. цены — <code>diff_from_min_price</code><a class="headerlink" href="#ym-29-diff_from_min_price" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>diff_from_min_price = COALESCE(sell_price, 0) − min_sell_price_total
+</code></pre></div>
 <p>Положительное значение означает продажу выше снимка минимальной цены, отрицательное — ниже. При отсутствующей цене продажи код подставляет ноль, поэтому получится отрицательная минимальная цена, а не пустое значение.</p>
 <p><strong>Пример.</strong> <code>2 340 − 2 340 = 0,00 ₽</code>.</p>
-<h3 id="ym-30-calc_commissions">YM-30. Расчётные комиссии — <code>calc_commissions</code></h3>
+<h3 id="ym-30-calc_commissions">YM-30. Расчётные комиссии — <code>calc_commissions</code><a class="headerlink" href="#ym-30-calc_commissions" title="Permanent link">&para;</a></h3>
 <p>Это плановые суммы, рассчитанные <code>ya-order-notify</code> при создании заказа и сохранённые в позиции:</p>
-<pre><code class="language-text">calc_commissions =
+<div class="highlight"><pre><span></span><code>calc_commissions =
     ya_order_items.commission_yandex_category_fee_amount
   + ya_order_items.commission_yandex_transfer_payments_fee_amount
   + ya_order_items.commission_yandex_delivery_fee_actual_amount
-</code></pre>
+</code></pre></div>
 <p>В каждое пустое поле SQL подставляет <code>0</code>. Надбавки <code>markup_*</code> сюда не входят: это состав цены, а не комиссии ЯМ.</p>
 <p>Расчёт снимка:</p>
 <ul>
@@ -1248,89 +3023,89 @@ END)
 <li>доставка = процент от предварительной цены, ограниченный настроенными минимумом и максимумом; для <code>ch_mapping</code> равна нулю.</li>
 </ul>
 <p><strong>Пример.</strong> <code>481,2972258917 + 50,3174372523 + 0 = 531,614663144 ₽</code>; UI показывает <code>531,61 ₽</code>.</p>
-<h3 id="ym-31-margin_report-market_services">YM-31. Комиссии (margin_report) — <code>market_services</code></h3>
+<h3 id="ym-31-margin_report-market_services">YM-31. Комиссии (margin_report) — <code>market_services</code><a class="headerlink" href="#ym-31-margin_report-market_services" title="Permanent link">&para;</a></h3>
 <p><strong>Источник.</strong> <code>e_com.ya_order_margin_report.market_services</code>, лист <strong>«Услуги и маржа по заказам»</strong>, Excel-столбец M (<code>iloc[12]</code>). Расчёта в viewer нет; пустое значение становится нулём только при последующих формулах.</p>
 <p>Это основной источник комиссий для экономики заказа. В отличие от расчётных комиссий, сумма пришла из итогового отчёта ЯМ.</p>
 <p><strong>Гранулярность.</strong> Сумма относится ко всему заказу и повторяется у всех его позиций.</p>
 <p><strong>Пример.</strong> <code>382,01 ₽</code>.</p>
-<h3 id="ym-32-fact_commissions">YM-32. Факт. комиссии (ЛК) — <code>fact_commissions</code></h3>
+<h3 id="ym-32-fact_commissions">YM-32. Факт. комиссии (ЛК) — <code>fact_commissions</code><a class="headerlink" href="#ym-32-fact_commissions" title="Permanent link">&para;</a></h3>
 <p><strong>Источник.</strong> Фактические отрицательные строки <code>e_com.ya_payments_reports.transaction_amount</code>, агрегированные по заказу. Сумма превращается в положительное число:</p>
-<pre><code class="language-sql">SUM(CASE
-  WHEN transaction_amount &lt; 0
-   AND (
-     transaction_source = 'Оплата услуг Яндекс.Маркета'
-     OR (transaction_source IS NULL AND payment_status = 'Удержание')
-   )
-  THEN -transaction_amount
-  ELSE 0
-END)
-</code></pre>
+<div class="highlight"><pre><span></span><code><span class="k">SUM</span><span class="p">(</span><span class="k">CASE</span>
+<span class="w">  </span><span class="k">WHEN</span><span class="w"> </span><span class="n">transaction_amount</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="k">AND</span><span class="w"> </span><span class="p">(</span>
+<span class="w">     </span><span class="n">transaction_source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Оплата услуг Яндекс.Маркета&#39;</span>
+<span class="w">     </span><span class="k">OR</span><span class="w"> </span><span class="p">(</span><span class="n">transaction_source</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">payment_status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Удержание&#39;</span><span class="p">)</span>
+<span class="w">   </span><span class="p">)</span>
+<span class="w">  </span><span class="k">THEN</span><span class="w"> </span><span class="o">-</span><span class="n">transaction_amount</span>
+<span class="w">  </span><span class="k">ELSE</span><span class="w"> </span><span class="mi">0</span>
+<span class="k">END</span><span class="p">)</span>
+</code></pre></div>
 <p>Новый формат определяется по <code>transaction_source</code>, старый — по <code>payment_status</code>. Промо-строки со статусом <code>Списание</code> исключаются.</p>
 <p><strong>Не участвует в прибыли.</strong> Колонка диагностическая. <code>expected_payout</code> использует <code>market_services</code>, а не <code>fact_commissions</code>.</p>
 <p><strong>Пример и обнаруженное расхождение.</strong> У заказа один полный набор удержаний составляет:</p>
-<pre><code class="language-text">0,12 + 320,00 + 53,82 + 1,28 + 6,79 = 382,01 ₽
-</code></pre>
+<div class="highlight"><pre><span></span><code>0,12 + 320,00 + 53,82 + 1,28 + 6,79 = 382,01 ₽
+</code></pre></div>
 <p>В <code>ya_payments_reports</code> этот набор записан дважды (десять строк вместо пяти), поэтому SQL честно возвращает <code>764,02 ₽</code>. Это объясняет отличие от <code>market_services = 382,01 ₽</code> и указывает на дубль исходных строк/слияние файлов отчёта, а не на формулу прибыли.</p>
-<h3 id="ym-33-income_after_fees">YM-33. Доход за вычетом комиссий — <code>income_after_fees</code></h3>
+<h3 id="ym-33-income_after_fees">YM-33. Доход за вычетом комиссий — <code>income_after_fees</code><a class="headerlink" href="#ym-33-income_after_fees" title="Permanent link">&para;</a></h3>
 <p>В текущем коде это прямой алиас ожидаемой выплаты:</p>
-<pre><code class="language-text">income_after_fees = expected_payout
+<div class="highlight"><pre><span></span><code>income_after_fees = expected_payout
                   = max(sell_price − market_services, 0)
-</code></pre>
+</code></pre></div>
 <p><code>fact_commissions</code> не используется.</p>
 <p><strong>Пример.</strong> <code>2 340 − 382,01 = 1 957,99 ₽</code>.</p>
-<h3 id="ym-34-profit">YM-34. Прибыль — <code>profit</code></h3>
+<h3 id="ym-34-profit">YM-34. Прибыль — <code>profit</code><a class="headerlink" href="#ym-34-profit" title="Permanent link">&para;</a></h3>
 <p>Основная фактическая экономика с учётом наших промо-расходов:</p>
-<pre><code class="language-text">profit = expected_payout + promo_discounts − our_costs
-</code></pre>
+<div class="highlight"><pre><span></span><code>profit = expected_payout + promo_discounts − our_costs
+</code></pre></div>
 <p>Так как <code>promo_discounts</code> отрицательные, операция <code>+</code> уменьшает прибыль. Затраты при возврате считаются только по доставленным единицам.</p>
 <p><strong>Пример.</strong> <code>1 957,99 + (−798,06) − 870 = 289,93 ₽</code>.</p>
-<h3 id="ym-35-profit_vs_expected">YM-35. Разница Прибыли Факт/Ожид — <code>profit_vs_expected</code></h3>
+<h3 id="ym-35-profit_vs_expected">YM-35. Разница Прибыли Факт/Ожид — <code>profit_vs_expected</code><a class="headerlink" href="#ym-35-profit_vs_expected" title="Permanent link">&para;</a></h3>
 <p>Несмотря на название, «факт» здесь — <code>actual_profit</code>, а не колонка <code>profit</code>:</p>
-<pre><code class="language-text">profit_vs_expected = actual_profit − expected_profit
-</code></pre>
+<div class="highlight"><pre><span></span><code>profit_vs_expected = actual_profit − expected_profit
+</code></pre></div>
 <p><code>actual_profit</code> не учитывает <code>promo_discounts</code>, поэтому у обычного оплаченного заказа оно совпадает с <code>expected_profit</code>, а разница равна нулю. Эта колонка не показывает влияние промо; для него сравнивайте <code>profit</code> и <code>profit_no_promo</code>.</p>
 <p><strong>Пример.</strong> <code>1 087,99 − 1 087,99 = 0,00 ₽</code>, хотя <code>profit = 289,93 ₽</code>.</p>
-<h3 id="ym-36-income_after_fees_promo">YM-36. Доход за вычетом комиссий и промо — <code>income_after_fees_promo</code></h3>
-<pre><code class="language-text">income_after_fees_promo = expected_payout + promo_discounts
-</code></pre>
+<h3 id="ym-36-income_after_fees_promo">YM-36. Доход за вычетом комиссий и промо — <code>income_after_fees_promo</code><a class="headerlink" href="#ym-36-income_after_fees_promo" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>income_after_fees_promo = expected_payout + promo_discounts
+</code></pre></div>
 <p>Закупка и упаковка здесь ещё не вычтены.</p>
 <p><strong>Пример.</strong> <code>1 957,99 − 798,06 = 1 159,93 ₽</code>.</p>
-<h3 id="ym-37-profit_no_promo">YM-37. Прибыль без учёта промо-расходов — <code>profit_no_promo</code></h3>
-<pre><code class="language-text">profit_no_promo = income_after_fees − our_costs
+<h3 id="ym-37-profit_no_promo">YM-37. Прибыль без учёта промо-расходов — <code>profit_no_promo</code><a class="headerlink" href="#ym-37-profit_no_promo" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>profit_no_promo = income_after_fees − our_costs
                 = expected_payout − our_costs
-</code></pre>
+</code></pre></div>
 <p>Для текущей модели это то же арифметическое значение, что <code>expected_profit</code>.</p>
 <p><strong>Пример.</strong> <code>1 957,99 − 870 = 1 087,99 ₽</code>.</p>
-<h3 id="ym-38-seller_cancel_penalty">YM-38. Штраф за отмену заказа — <code>seller_cancel_penalty</code></h3>
+<h3 id="ym-38-seller_cancel_penalty">YM-38. Штраф за отмену заказа — <code>seller_cancel_penalty</code><a class="headerlink" href="#ym-38-seller_cancel_penalty" title="Permanent link">&para;</a></h3>
 <p><strong>Источник.</strong> <code>ya_payments_reports</code>, строки с точным именем услуги <code>Отмена заказа по вине продавца</code> и отрицательной суммой:</p>
-<pre><code class="language-sql">SUM(CASE
-  WHEN item_name_or_service_name = 'Отмена заказа по вине продавца'
-   AND transaction_amount &lt; 0
-  THEN -transaction_amount ELSE 0
-END)
-</code></pre>
+<div class="highlight"><pre><span></span><code><span class="k">SUM</span><span class="p">(</span><span class="k">CASE</span>
+<span class="w">  </span><span class="k">WHEN</span><span class="w"> </span><span class="n">item_name_or_service_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Отмена заказа по вине продавца&#39;</span>
+<span class="w">   </span><span class="k">AND</span><span class="w"> </span><span class="n">transaction_amount</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">  </span><span class="k">THEN</span><span class="w"> </span><span class="o">-</span><span class="n">transaction_amount</span><span class="w"> </span><span class="k">ELSE</span><span class="w"> </span><span class="mi">0</span>
+<span class="k">END</span><span class="p">)</span>
+</code></pre></div>
 <p>Excel-поля: название S (<code>iloc[18]</code>), сумма U (<code>iloc[20]</code>). Результат показывается положительным расходом.</p>
 <p><strong>Пример.</strong> Подходящих строк нет → <code>0,00 ₽</code>.</p>
-<h3 id="ym-39-late_ship_penalty">YM-39. Штраф за позднюю отгрузку — <code>late_ship_penalty</code></h3>
+<h3 id="ym-39-late_ship_penalty">YM-39. Штраф за позднюю отгрузку — <code>late_ship_penalty</code><a class="headerlink" href="#ym-39-late_ship_penalty" title="Permanent link">&para;</a></h3>
 <p>Аналогичный агрегат платёжного отчёта для точного названия <code>Отгрузка или доставка не вовремя</code>:</p>
-<pre><code class="language-sql">SUM(-transaction_amount для отрицательных подходящих строк)
-</code></pre>
+<div class="highlight"><pre><span></span><code><span class="k">SUM</span><span class="p">(</span><span class="o">-</span><span class="n">transaction_amount</span><span class="w"> </span><span class="err">для</span><span class="w"> </span><span class="err">отрицательных</span><span class="w"> </span><span class="err">подходящих</span><span class="w"> </span><span class="err">строк</span><span class="p">)</span>
+</code></pre></div>
 <p><strong>Пример.</strong> Подходящих строк нет → <code>0,00 ₽</code>.</p>
-<h3 id="ym-40-payout_if_paid">YM-40. Нам перевели за заказ — <code>payout_if_paid</code></h3>
+<h3 id="ym-40-payout_if_paid">YM-40. Нам перевели за заказ — <code>payout_if_paid</code><a class="headerlink" href="#ym-40-payout_if_paid" title="Permanent link">&para;</a></h3>
 <p>Это не сумма строк платёжного отчёта. Viewer проверяет <code>ya_order_margin_report.payment_status</code>:</p>
-<pre><code class="language-text">если payment_status ∈ {'Переведён', 'Удержан из платежей покупателей'}:
+<div class="highlight"><pre><span></span><code>если payment_status ∈ {&#39;Переведён&#39;, &#39;Удержан из платежей покупателей&#39;}:
     payout_if_paid = expected_payout
 иначе:
     payout_if_paid = 0
-</code></pre>
+</code></pre></div>
 <p><strong>Пример.</strong> Статус <code>Переведён</code> → <code>1 957,99 ₽</code>.</p>
-<h3 id="ym-41-expected_payout">YM-41. Сумма выплаты (если нет даты, то ожидаемая) — <code>expected_payout</code></h3>
+<h3 id="ym-41-expected_payout">YM-41. Сумма выплаты (если нет даты, то ожидаемая) — <code>expected_payout</code><a class="headerlink" href="#ym-41-expected_payout" title="Permanent link">&para;</a></h3>
 <p>Название историческое: формула не зависит от даты выплаты.</p>
-<pre><code class="language-text">expected_payout = max(COALESCE(sell_price, 0) − COALESCE(market_services, 0), 0)
-</code></pre>
+<div class="highlight"><pre><span></span><code>expected_payout = max(COALESCE(sell_price, 0) − COALESCE(market_services, 0), 0)
+</code></pre></div>
 <p>Ограничение снизу не позволяет показать отрицательную выплату. Фактические строки <code>ya_payments_reports</code> не суммируются: отчёт смешивает перечисления, комиссии и промо, а старые выгрузки могут содержать дубли.</p>
 <p><strong>Пример.</strong> <code>max(2 340 − 382,01, 0) = 1 957,99 ₽</code>.</p>
-<h3 id="ym-42-last_payment_date">YM-42. Дата выплаты — <code>last_payment_date</code></h3>
+<h3 id="ym-42-last_payment_date">YM-42. Дата выплаты — <code>last_payment_date</code><a class="headerlink" href="#ym-42-last_payment_date" title="Permanent link">&para;</a></h3>
 <p>Два источника с приоритетом транзакционного отчёта.</p>
 <ol>
 <li><code>MAX(ya_order_transactions_report.customer_payment_date)</code> по позиции — лист «Транзакции по заказам и товарам», Excel AG (<code>iloc[32]</code>).</li>
@@ -1340,13 +3115,13 @@ END)
 </ol>
 <p>Python приводит обе серии к UTC и применяет <code>transaction_date.fillna(payment_report_date)</code>. UI показывает <code>DD.MM.YYYY</code>.</p>
 <p><strong>Пример.</strong> Платёжный отчёт старого формата даёт максимум <code>01.04.2026</code>, но транзакционный отчёт содержит <code>20.04.2026</code> и имеет приоритет. UI показывает <code>20.04.2026</code>.</p>
-<h3 id="ym-43-actual_profit">YM-43. Фактическая прибыль — <code>actual_profit</code></h3>
+<h3 id="ym-43-actual_profit">YM-43. Фактическая прибыль — <code>actual_profit</code><a class="headerlink" href="#ym-43-actual_profit" title="Permanent link">&para;</a></h3>
 <p>Сначала определяется факт оплаты:</p>
-<pre><code class="language-text">has_payment = last_payment_date заполнена
+<div class="highlight"><pre><span></span><code>has_payment = last_payment_date заполнена
               ИЛИ payment_status считается оплаченным
-</code></pre>
+</code></pre></div>
 <p>Затем:</p>
-<pre><code class="language-text">если оплаты нет:
+<div class="highlight"><pre><span></span><code>если оплаты нет:
     actual_profit = 0
 иначе если заказ отменён до отгрузки:
     actual_profit = expected_payout
@@ -1354,23 +3129,23 @@ END)
                   − late_ship_penalty
 иначе:
     actual_profit = expected_payout − our_costs
-</code></pre>
+</code></pre></div>
 <p>Отмена «до отгрузки» распознаётся по статусам <code>Заказ отменен до обработки</code>, <code>Отменен при обработке</code> и <code>Отменён</code>; закупочные затраты в этой ветке считаются непонесёнными. Для доставленных/возвращённых заказов используется полный расчёт затрат доставленного количества.</p>
 <p><strong>Критически важно.</strong> <code>actual_profit</code> не вычитает <code>promo_discounts</code>, поэтому не равно основной колонке <code>profit</code> при наличии промо.</p>
 <p><strong>Пример.</strong> Оплата есть, заказ доставлен: <code>1 957,99 − 870 = 1 087,99 ₽</code>.</p>
-<h2 id="_8">Исходные строки примера</h2>
+<h2 id="_8">Исходные строки примера<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
 <p>Ниже минимальный набор фактов, достаточный для ручного воспроизведения результата.</p>
-<h3 id="ya_orders"><code>ya_orders</code></h3>
-<pre><code class="language-text">id=43367
+<h3 id="ya_orders"><code>ya_orders</code><a class="headerlink" href="#ya_orders" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>id=43367
 order_id=55830644865
 seller_id=2
 status=DELIVERED
 sub_status=DELIVERY_SERVICE_DELIVERED
 created_at=2026-04-06T21:24:03.930000+00:00
 shipment_date=2026-04-09T00:00:00+00:00
-</code></pre>
-<h3 id="ya_order_items"><code>ya_order_items</code></h3>
-<pre><code class="language-text">id=27032, feed_item_id=1812, offer_id=BRITVS100, count=1
+</code></pre></div>
+<h3 id="ya_order_items"><code>ya_order_items</code><a class="headerlink" href="#ya_order_items" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>id=27032, feed_item_id=1812, offer_id=BRITVS100, count=1
 base_price=900, margin_percent=29, final_price=2340
 supplier_name=Opt-instock, subsidy=739
 markup_ff_fees_amount=50
@@ -1379,30 +3154,30 @@ markup_custom_delivery_fee_value_amount=410
 commission_yandex_category_fee_amount=481.29722589167767
 commission_yandex_transfer_payments_fee_amount=50.317437252311755
 commission_yandex_delivery_fee_actual_amount=0
-</code></pre>
-<h3 id="ya_order_margin_report"><code>ya_order_margin_report</code></h3>
-<pre><code class="language-text">sell_price=2340.00
+</code></pre></div>
+<h3 id="ya_order_margin_report"><code>ya_order_margin_report</code><a class="headerlink" href="#ya_order_margin_report" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>sell_price=2340.00
 market_services=382.01
 status=Доставлен
 payment_status=Переведён
-</code></pre>
-<h3 id="ya_order_transactions_report"><code>ya_order_transactions_report</code></h3>
-<pre><code class="language-text">status=Доставлен покупателю
+</code></pre></div>
+<h3 id="ya_order_transactions_report"><code>ya_order_transactions_report</code><a class="headerlink" href="#ya_order_transactions_report" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>status=Доставлен покупателю
 sell_price=2340.00
 customer_payment_amount=1601.00
 bonuses=739.00
 other_market_discounts=739.00
 customer_payment_date=2026-04-20
 customer_refund_amount=0
-</code></pre>
-<h3 id="_9">Складская фактическая цена</h3>
-<pre><code class="language-text">all_split_orders.id=58908
+</code></pre></div>
+<h3 id="_9">Складская фактическая цена<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>all_split_orders.id=58908
 order_to_supplier.id=56074
 currency=RUB
 ru_custom_price=NULL
 ru_price=820.00
-</code></pre>
-<h3 id="ya_payments_reports"><code>ya_payments_reports</code></h3>
+</code></pre></div>
+<h3 id="ya_payments_reports"><code>ya_payments_reports</code><a class="headerlink" href="#ya_payments_reports" title="Permanent link">&para;</a></h3>
 <p>Промо-строки:</p>
 <table>
 <thead>
@@ -1463,24 +3238,24 @@ ru_price=820.00
 </tbody>
 </table>
 <p>Этот набор удержаний присутствует в таблице дважды; поэтому диагностическая сумма <code>fact_commissions</code> удваивается до <code>764,02 ₽</code>.</p>
-<h2 id="_10">Известные ограничения и ловушки</h2>
-<h3 id="_11">Заказные деньги повторяются у каждой позиции</h3>
+<h2 id="_10">Известные ограничения и ловушки<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
+<h3 id="_11">Заказные деньги повторяются у каждой позиции<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
 <p><code>sell_price</code>, <code>market_services</code>, агрегаты платежей и их производные присоединяются по <code>ya_order_id</code>. В multi-item заказе они повторяются. Нельзя получать выручку простым <code>SUM</code> по строкам таблицы; сначала дедуплицируйте заказ либо разработайте правило распределения.</p>
-<h3 id="_12">Основная прибыль не использует «Факт. комиссии (ЛК)»</h3>
+<h3 id="_12">Основная прибыль не использует «Факт. комиссии (ЛК)»<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
 <p><code>profit</code> строится от <code>margin_report.market_services</code>. <code>fact_commissions</code> служит контролем. Поэтому дубль платежных строк не портит основную прибыль примера, но сигнализирует о качестве импорта.</p>
-<h3 id="_13">«Фактическая прибыль» не учитывает промо</h3>
+<h3 id="_13">«Фактическая прибыль» не учитывает промо<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <p><code>actual_profit</code> подтверждает наличие выплаты и вычитает затраты, но не <code>promo_discounts</code>. Для итоговой экономики с промо смотрите <code>profit</code> / <code>margin_fact_rub</code>.</p>
-<h3 id="_14">Упаковка и переходник берутся из текущих справочников</h3>
+<h3 id="_14">Упаковка и переходник берутся из текущих справочников<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
 <p>Хотя заказ хранит <code>markup_ff_fees_amount</code> и <code>markup_socket_adapter_fee_amount</code>, запрос viewer берёт <code>ff_fees.value</code> и <code>socket_adapter_fee.value</code> через текущий модификатор товара. Изменение справочника способно ретроспективно изменить старые строки.</p>
-<h3 id="_15">Китайская доставка зависит от локации магазина</h3>
+<h3 id="_15">Китайская доставка зависит от локации магазина<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h3>
 <p>Ненулевой <code>markup_custom_delivery_fee_value_amount</code> у RU-магазина отображается как ноль и не входит в затраты. Это видно на заказе примера: исходно <code>410 ₽</code>, итог <code>0 ₽</code>.</p>
-<h3 id="_16">Дата выплаты — гибрид двух отчётов</h3>
+<h3 id="_16">Дата выплаты — гибрид двух отчётов<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
 <p>Дата транзакционного отчёта приоритетнее платёжного, даже если платёжный отчёт содержит другую дату. При расследовании всегда смотрите оба источника.</p>
-<h3 id="streamlit">Кэш Streamlit</h3>
+<h3 id="streamlit">Кэш Streamlit<a class="headerlink" href="#streamlit" title="Permanent link">&para;</a></h3>
 <p>Загрузчики помечены <code>@st.cache_data</code> с TTL из <code>CACHE_TTL</code> (по умолчанию 3600 секунд). Только что импортированный отчёт может не появиться до истечения TTL или очистки кэша.</p>
-<h3 id="_17">Округление</h3>
+<h3 id="_17">Округление<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
 <p>Деньги рассчитываются в pandas как числовые значения и только форматируются в UI до двух знаков. Расчётные комиссии могут хранить длинную дробную часть. Процентные колонки округляются до двух знаков в данных, а UI показывает один.</p>
-<h2 id="_18">Диагностика расхождения</h2>
+<h2 id="_18">Диагностика расхождения<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h2>
 <p>Проверяйте сверху вниз:</p>
 <ol>
 <li>найдите <code>ya_orders.id</code> по внешнему <code>order_id</code>;</li>
@@ -1493,24 +3268,24 @@ ru_price=820.00
 <li>учитывайте TTL кэша.</li>
 </ol>
 <p>Безопасный базовый запрос для поиска сущностей:</p>
-<pre><code class="language-sql">SELECT o.id AS ya_order_id, i.id AS item_id, i.offer_id, i.count
-FROM e_com.ya_orders o
-JOIN e_com.ya_order_items i ON i.order_id = o.id
-WHERE o.order_id = 55830644865;
-</code></pre>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">ya_order_id</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">item_id</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">offer_id</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="k">count</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">e_com</span><span class="p">.</span><span class="n">ya_orders</span><span class="w"> </span><span class="n">o</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">e_com</span><span class="p">.</span><span class="n">ya_order_items</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">order_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">id</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">order_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">55830644865</span><span class="p">;</span>
+</code></pre></div>
 <p>Проверка дублей платёжного отчёта:</p>
-<pre><code class="language-sql">SELECT
-  item_name_or_service_name,
-  transaction_source,
-  payment_status,
-  transaction_amount,
-  COUNT(*) AS rows_count
-FROM e_com.ya_payments_reports
-WHERE order_id = 55830644865
-GROUP BY 1, 2, 3, 4
-ORDER BY rows_count DESC, item_name_or_service_name;
-</code></pre>
-<h2 id="_19">Где менять поведение</h2>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span>
+<span class="w">  </span><span class="n">item_name_or_service_name</span><span class="p">,</span>
+<span class="w">  </span><span class="n">transaction_source</span><span class="p">,</span>
+<span class="w">  </span><span class="n">payment_status</span><span class="p">,</span>
+<span class="w">  </span><span class="n">transaction_amount</span><span class="p">,</span>
+<span class="w">  </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">rows_count</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">e_com</span><span class="p">.</span><span class="n">ya_payments_reports</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">order_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">55830644865</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">rows_count</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="n">item_name_or_service_name</span><span class="p">;</span>
+</code></pre></div>
+<h2 id="_19">Где менять поведение<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1558,7 +3333,7 @@ ORDER BY rows_count DESC, item_name_or_service_name;
 </tbody>
 </table>
 <p>После изменения логики обновите этот гайд, пример и <code>dist/</code> в одном коммите.</p>
-<h2 id="_20">Зафиксированные ревизии источников</h2>
+<h2 id="_20">Зафиксированные ревизии источников<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1590,83 +3365,111 @@ ORDER BY rows_count DESC, item_name_or_service_name;
 </tr>
 </tbody>
 </table>
-<p><code>wolle-economy-viewer</code>, <code>ya-reports</code> и <code>ya-order-notify</code> были без незакоммиченных изменений. В <code>ya-updater</code> присутствовали два неотслеживаемых Markdown-файла (<code>calculation_2526849.md</code>, <code>example.md</code>); они использовались только как дополнительный контекст и не меняли исполняемый код.</p></div>
-            </div>
-        </div>
+<p><code>wolle-economy-viewer</code>, <code>ya-reports</code> и <code>ya-order-notify</code> были без незакоммиченных изменений. В <code>ya-updater</code> присутствовали два неотслеживаемых Markdown-файла (<code>calculation_2526849.md</code>, <code>example.md</code>); они использовались только как дополнительный контекст и не меняли исполняемый код.</p>
 
-        <footer class="col-md-12">
-            <hr>
-                <p>Внутренняя документация Wolle</p>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
-        </footer>
-        <script src="../js/bootstrap.bundle.min.js"></script>
-        <script>
-            var base_url = "..",
-                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
-        </script>
-        <script src="../js/base.js"></script>
-        <script src="../search/main.js"></script>
 
-        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title" id="searchModalLabel">Search</h4>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
             </div>
-            <div class="modal-body">
-                <p>From here you can search these documents. Enter your search terms below.</p>
-                <form>
-                    <div class="form-group">
-                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
-                    </div>
-                </form>
-                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
-            </div>
-            <div class="modal-footer">
-            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  К началу
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Нижний колонтитул" >
+        
+          
+          <a href="../index.html" class="md-footer__link md-footer__link--prev" aria-label="Назад: Главная">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Назад
+              </span>
+              <div class="md-ellipsis">
+                Главная
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../contributing.html" class="md-footer__link md-footer__link--next" aria-label="Вперед: Как редактировать сайт">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Вперед
+              </span>
+              <div class="md-ellipsis">
+                Как редактировать сайт
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Внутренняя документация Wolle
     </div>
-</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-              <table class="table">
-                <thead>
-                  <tr>
-                    <th style="width: 20%;">Keys</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="help shortcut"><kbd>?</kbd></td>
-                    <td>Open this help</td>
-                  </tr>
-                  <tr>
-                    <td class="next shortcut"><kbd>n</kbd></td>
-                    <td>Next page</td>
-                  </tr>
-                  <tr>
-                    <td class="prev shortcut"><kbd>p</kbd></td>
-                    <td>Previous page</td>
-                  </tr>
-                  <tr>
-                    <td class="search shortcut"><kbd>s</kbd></td>
-                    <td>Search</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="modal-footer">
-            </div>
-        </div>
-    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
 </div>
-
-    </body>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "toc.follow", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
 </html>
