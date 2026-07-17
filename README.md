@@ -36,6 +36,18 @@ python3 -m venv .venv
 
 Папка `dist/` намеренно хранится в Git: её можно публиковать без Python и без повторной сборки.
 
+## GitHub Pages
+
+Workflow `.github/workflows/pages.yml` при каждом коммите в ветку `main`:
+
+1. устанавливает зависимости из `requirements.txt`;
+2. выполняет строгую сборку и проверки через `scripts/build.py`;
+3. загружает каталог `dist/` как артефакт GitHub Pages;
+4. публикует новую версию сайта.
+
+Запуск также можно повторить вручную на вкладке **Actions** через `workflow_dispatch`.
+В настройках репозитория источником Pages должен быть выбран **GitHub Actions**.
+
 ## Добавление гайда
 
 Подробная инструкция находится в [`docs/contributing.md`](docs/contributing.md). Коротко:
