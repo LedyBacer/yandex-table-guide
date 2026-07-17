@@ -2,6 +2,6 @@
 __pycache__/
 .DS_Store
 
-# MkDocs cache; dist is intentionally committed as a deployable artifact.
+# MkDocs build output and cache.
+/dist/
 .cache/
-
