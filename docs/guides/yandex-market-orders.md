@@ -985,7 +985,7 @@ ORDER BY rows_count DESC, item_name_or_service_name;
 | Изменить снимок цены и комиссий нового заказа | `ya-order-notify/backend/src/services/items_calculator.py` и `repository/ya_orders.py` |
 | Изменить последующее ценообразование предложения | `ya-updater/backend/src/services/items_calculator.py` и `services/ya_sync.py` |
 
-После изменения логики обновите этот гайд, пример и `dist/` в одном коммите.
+После изменения логики обновите этот гайд и пример в одном коммите. `dist/` пересоберётся автоматически при публикации.
 
 ## Зафиксированные ревизии источников
 
