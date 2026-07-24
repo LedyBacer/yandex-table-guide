@@ -10,7 +10,11 @@ import sys
 from pathlib import Path
 
 
-HEADING = re.compile(r"^###\s+YM-\d+\..*—\s+`([a-z0-9_]+)`\s*$", re.MULTILINE)
+HEADING = re.compile(
+    r"^###\s+YM-\d+\..*—\s+`([a-z0-9_]+)`"
+    r"(?:\s+\{\s*#[a-z0-9_-]+\s*\})?\s*$",
+    re.MULTILINE,
+)
 
 
 def read_display_columns(path: Path) -> list[str]:
